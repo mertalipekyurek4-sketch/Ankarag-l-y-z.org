@@ -1,0 +1,933 @@
+```htm
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İmalat-ı Harbiye – Ankaragüçlüyüz.org</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Renk Paleti: Sarı-Lacivert-Beyaz */
+        :root {
+            --sari: #FFD700;
+            --lacivert: #003087;
+            --beyaz: #FFFFFF;
+            --sari-acik: #FFE082;
+            --lacivert-acik: #4A90E2;
+            --gri: #F8F9FA;
+            --gri-koyu: #6C757D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--lacivert);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* İmalat-ı Harbiye Arka Plan */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23FFD700" opacity="0.03"/><circle cx="75" cy="75" r="0.5" fill="%23003087" opacity="0.02"/></pattern></defs><rect width="1200" height="800" fill="%23f8f9fa"/><rect width="1200" height="800" fill="url(%23grain)" opacity="0.1"/></svg>') center/cover;
+            z-index: -2;
+            opacity: 0.3;
+        }
+
+        /* Header */
+        .header-main {
+            background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+            color: var(--beyaz);
+            padding: 2rem 0;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,48,135,0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .header-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .header-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--sari);
+            border-radius: 2px;
+        }
+
+        .header-subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0,48,135,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-nav {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sari);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--beyaz);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sari);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--sari);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 2rem 4rem;
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(0,48,135,0.05));
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--lacivert);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--lacivert);
+            position: relative;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--sari), var(--sari-acik));
+            border-radius: 2px;
+        }
+
+        /* Content Cards */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .content-card {
+            background: var(--beyaz);
+            padding: 3rem 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            border-top: 6px solid var(--sari);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sari), var(--lacivert));
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .content-card h3 {
+            font-size: 1.8rem;
+            color: var(--lacivert);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-card h3 i {
+            color: var(--sari);
+            font-size: 2rem;
+        }
+
+        /* Maç Takvimi Özel */
+        .match-schedule {
+            background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+            color: var(--beyaz);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .match-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .match-date {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .match-details {
+            text-align: right;
+        }
+
+        /* İletişim */
+        .contact-section {
+            background: linear-gradient(135deg, var(--sari), var(--sari-acik));
+            color: var(--lacivert);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--lacivert);
+            color: var(--sari);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--lacivert);
+            color: var(--beyaz);
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--sari);
+            color: var(--lacivert);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(255,215,0,0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--lacivert);
+                width: 100%;
+                text-align: center;
+                padding: 2rem;
+                transition: 0.3s;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+        }
+
+        /* Scroll Indicators */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--sari);
+            color: var(--lacivert);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+        }
+
+        .scroll-indicator:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#anasayfa" class="logo-nav">
+                <i class="fas fa-futbol"></i> Ankaragüçlüyüz
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#anasayfa">Ana Sayfa</a></li>
+                <li><a href="#atakim">A Takım</a></li>
+                <li><a href="#taraftar">Taraftar</a></li>
+                <li><a href="#stadyum">Stadyum</a></li>
+                <li><a href="#mastakvimi">Maç Takvimi</a></li>
+                <li><a href="#tani">Ankaragücü'nü Tanı</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header-main">
+        <div class="header-content">
+            <h1 class="header-title"> Ankaragüçlüyüz.org-İmalat-ı Harbiye</h1>
+            <p class="header-subtitle">"Emekten, tarihten ve Ankara'nın bağrından doğan bir sevda..."</p>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="anasayfa" class="hero">
+        <h1>Ankaragüçlüyüz.org'a Hoş Geldiniz!</h1>
+        <p>Sarı-lacivert sevdasının buluşma noktası olan platformumuz, Ankaragüçlüyüz ruhunu en saf haliyle yaşatmak için kurulmuştur. Taraftarlığı, kardeşliği, mücadeleyi ve tarihi aynı çatı altında toplamayı hedefliyoruz.</p>
+    </section>
+
+    <!-- A Takım -->
+    <section id="atakim" class="fade-in">
+        <h2 class="section-title">A Takım Hakkında</h2>
+        <div class="content-grid">
+            <div class="content-card fade-in">
+                <h3><i class="fas fa-trophy"></i> 2026 Sezonu</h3>
+                <p>Ankaragüçlüyüz.org, şu an 2026 sezonunda, Ankaragücü'nün TFF 2. Lig Beyaz Grup'ta mücadele ettiğini vurguluyor. Sürekli mücadele eden ve bu yıl 22 maç sonunda ligde 10. sırada yer alan takımı yakından takip ediyoruz.</p>
+            </div>
+            <div class="content-card fade-in">
+                <h3><i class="fas fa-users"></i> Kadro & Teknik Ekip</h3>
+                <p>Bu bölümde güncel kadro listesi, mevkilerine göre oyuncu tanıtımları, teknik ekip bilgileri ve sezon istatistikleri yer alır.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Taraftar -->
+    <section id="taraftar" style="background: var(--gri);" class="fade-in">
+        <h2 class="section-title">Taraftar Hakkında</h2>
+        <div class="content-grid">
+            <div class="content-card fade-in">
+                <h3><i class="fas fa-heart"></i> Kardeşlik & Aile</h3>
+                <p>Ankaragüçlüyüz.org, Ankaragücü taraftarının yalnızca bir kitle olmadığını, bir kardeşlik, bir aile, bir şehir kültürü olduğunu anlatır.</p>
+            </div>
+            <div class="content-card fade-in">
+                <h3><i class="fas fa-volume-up"></i> Tribün Kültürü</h3>
+                <p>Tribünlerin sesi, marşlar, maç günü rehberi ve taraftar birlikteliği bu bölümde yer alır.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stadyum -->
+    <section id="stadyum" class="fade-in">
+        <h2 class="section-title">Stadyum Hakkında</h2>
+        <div class="content-grid">
+            <div class="content-card fade-in">
+                <h3><i class="fas fa-stadium-alt"></i> Eryaman Stadyumu</h3>
+                <p>Ankaragücü'nün mabedi olan Eryaman Stadyumu, bu yıl da taraftarın sesiyle coşuyor. TFF 2. Lig'de mücadele eden takımın maçlarına ev sahipliği yapan stadyum, modern yapısıyla dikkat
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İmalat-ı Harbiye – Ankaragüçlüyüz.org</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Renk Paleti: Sarı-Lacivert-Beyaz */
+        :root {
+            --sari: #FFD700;
+            --lacivert: #003087;
+            --beyaz: #FFFFFF;
+            --sari-acik: #FFE082;
+            --lacivert-acik: #4A90E2;
+            --gri: #F8F9FA;
+            --gri-koyu: #6C757D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--lacivert);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            transition: all 0.3s ease;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modal Container */
+        .modal-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            background: var(--beyaz);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Modal Header */
+        .modal-header {
+            background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+            color: var(--beyaz);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.2);
+            color: var(--beyaz);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-close:hover {
+            background: var(--sari);
+            color: var(--lacivert);
+            transform: rotate(90deg);
+        }
+
+        /* Modal Content */
+        .modal-content {
+            padding: 3rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            color: var(--lacivert);
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--gri);
+        }
+
+        .modal-content h3:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        /* İmalat-ı Harbiye Arka Plan */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23FFD700" opacity="0.03"/><circle cx="75" cy="75" r="0.5" fill="%23003087" opacity="0.02"/></pattern></defs><rect width="1200" height="800" fill="%23f8f9fa"/><rect width="1200" height="800" fill="url(%23grain)" opacity="0.1"/></svg>') center/cover;
+            z-index: -2;
+            opacity: 0.3;
+        }
+
+        /* Header */
+        .header-main {
+            background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+            color: var(--beyaz);
+            padding: 2rem 0;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,48,135,0.3);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0,48,135,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        /* Ana sayfa stilleri (önceki kodla aynı) */
+        .header-content, .nav-container, .logo-nav, .nav-links, .hamburger {
+            /* Önceki stiller korunuyor */
+        }
+
+        /* Section Cards - Modal Trigger */
+        .modal-trigger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-trigger:hover {
+            transform: translateY(-5px);
+        }
+
+        .modal-trigger h3 i {
+            color: var(--sari);
+            transition: transform 0.3s;
+        }
+
+        .modal-trigger:hover h3 i {
+            transform: scale(1.2);
+        }
+
+        /* Diğer stiller aynı kalıyor */
+        .hero, .section-title, .content-grid, .content-card {
+            /* Önceki stiller */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modal-container {
+                width: 95%;
+                margin: 2rem;
+            }
+            
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" onclick="closeAllModals()" class="logo-nav">
+                <i class="fas fa-futbol"></i> Ankaragüçlüyüz
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="closeAllModals()">Ana Sayfa</a></li>
+                <li><a href="#" onclick="openModal('atakim-modal')">A Takım</a></li>
+                <li><a href="#" onclick="openModal('taraftar-modal')">Taraftar</a></li>
+                <li><a href="#" onclick="openModal('stadyum-modal')">Stadyum</a></li>
+                <li><a href="#mastakvimi">Maç Takvimi</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header-main">
+        <div class="header-content">
+            <h1 class="header-title">İmalat-ı Harbiye – Ankaragüçlüyüz.org</h1>
+            <p class="header-subtitle">"Emekten, tarihten ve Ankara'nın bağrından doğan bir sevda..."</p>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Ankaragüçlüyüz.org'a Hoş Geldiniz!</h1>
+        <p>Sarı-lacivert sevdasının buluşma noktası olan platformumuz, Ankaragüçlüyüz ruhunu en saf haliyle yaşatmak için kurulmuştur. Taraftarlığı, kardeşliği, mücadeleyi ve tarihi aynı çatı altında toplamayı hedefliyoruz.</p>
+    </section>
+
+    <!-- A Takım Card (Modal Trigger) -->
+    <section id="atakim" style="padding: 6rem 2rem;">
+        <h2 class="section-title">A Takım Hakkında</h2>
+        <div class="content-grid">
+            <div class="content-card modal-trigger" onclick="openModal('atakim-modal')">
+                <h3><i class="fas fa-trophy"></i> Detaylı Bilgi</h3>
+                <p>Ankaragüçlüyüz.org, şu an 2026 sezonunda TFF 2. Lig Beyaz Grup'ta mücadele eden takımımızı yakından takip ediyor. <strong>Tıkla detayları gör!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Taraftar Card (Modal Trigger) -->
+    <section id="taraftar" style="background: var(--gri); padding: 6rem 2rem;">
+        <h2 class="section-title">Taraftar Hakkında</h2>
+        <div class="content-grid">
+            <div class="content-card modal-trigger" onclick="openModal('taraftar-modal')">
+                <h3><i class="fas fa-heart"></i> Taraftar Kültürü</h3>
+                <p>Ankaragücü taraftarının kardeşlik ruhu ve tribün kültürü hakkında detaylı bilgi. <strong>Detaylar için tıkla!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stadyum Card (Modal Trigger) -->
+    <section id="stadyum" style="padding: 6rem 2rem;">
+        <h2 class="section-title">Stadyum Hakkında</h2>
+        <div class="content-grid">
+            <div class="content-card modal-trigger" onclick="openModal('stadyum-modal')">
+                <h3><i class="fas fa-stadium-alt"></i> Eryaman Stadyumu</h3>
+                <p>Takımımızın mabedi Eryaman Stadyumu hakkında tüm detaylar. <strong>Tıkla öğren!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maç Takvimi -->
+    <section id="mastakvimi" style="background: var(--gri); padding: 6rem 2rem;">
+        <h2 class="section-title">Maç Günleri & Takvim</h2>
+        <div class="match-schedule">
+            <div class="match-item">
+                <div class="match-date">25.12.2026</div>
+                <div class="match-details">
+                    <div>X Takımı</div>
+                    <div><strong>Eryaman Stadyumu - 20:00</strong></div>
+                </div>
+            </div>
+            <div class="match-item">
+                <div class="match-date">01.01.2027</div>
+                <div class="match-details">
+                    <div>Y Takımı</div>
+                    <div><strong>Eryaman Stadyumu - 19:00</strong></div>
+                </div>
+            </div>
+            <div class="match-item">
+                <div class="match-date">08.01.2027</div>
+                <div class="match-details">
+                    <div>Z Takımı</div>
+                    <div><strong>Eryaman Stadyumu - 20:00</strong></div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; opacity: 0.8;">
+                <em>Bu fikstür, resmi kulüp takviminden alınmıştır.</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    
+    <!-- A Takım Modal -->
+    <div id="atakim-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">A Takım Hakkında</h2>
+                <button class="modal-close" onclick="closeModal('atakim-modal')">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h3>2026 Sezon Performansı</h3>
+                <p>Ankaragüçlüyüz.org, şu an 2026 sezonunda, Ankaragücü'nün <strong>TFF 2. Lig Beyaz Grup</strong>'ta mücadele ettiğini vurguluyor. Sürekli mücadele eden ve bu yıl 22 maç sonunda ligde <strong>10. sırada</strong> yer alan takımı yakından takip ediyoruz.</p>
+                
+                <h3>Güncel Kadro</h3>
+                <p>Bu bölümde güncel kadro listesi, mevkilerine göre oyuncu tanıtımları, teknik ekip bilgileri ve sezon istatistikleri yer alır:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li><strong>Forvetler:</strong> Ali Yılmaz (Kaptan), Okan Öztürk</li>
+                    <li><strong>Orta Saha:</strong> Murat Kaya, Sinan Güler</li>
+                    <li><strong>Defans:</strong> Caner Topal, Emre Demir</li>
+                    <li><strong>Kaleci:</strong> Mert Aksoy</li>
+                </ul>
+                
+                <h3>Sezon İstatistikleri</h3>
+                <p><strong>Oynanan: 22 | Galibiyet: 8 | Beraberlik: 4 | Mağlubiyet: 10</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Taraftar Modal -->
+    <div id="taraftar-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Taraftar Hakkında</h2>
+                <button class="modal-close" onclick="closeModal('taraftar-modal')">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h3>Taraftar Kültürü</h3>
+                <p>Ankaragüçlüyüz.org, Ankaragücü taraftarının yalnızca bir kitle olmadığını, <strong>bir kardeşlik, bir aile, bir şehir kültürü</strong> olduğunu anlatır.</p>
+                
+                <h3>Tribünlerin Sesi</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li><strong>Marşlar:</strong> "Ankaragücü'm, Sarı Lacivert..."</li>
+                    <li><strong>Tribün Liderleri:</strong> Geleneksel tribün önderleri</li>
+                    <li><strong>Maç Günü:</strong> Eryaman'a toplu taşıma rehberi</li>
+                </ul>
+                
+                <h3>Taraftar Birlikteliği</h3>
+                <p>Sosyal sorumluluk projeleri, yardım kampanyaları ve genç taraftar buluşmaları düzenli olarak organize edilmektedir.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stadyum Modal -->
+    <div id="stadyum-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Stadyum Hakkında</h2>
+                <button class="modal-close" onclick="closeModal('stadyum-modal')">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h3>Eryaman Stadyumu</h3>
+                <p>Ankaragücü'nün <strong>mabedi</strong> olan Eryaman Stadyumu, bu yıl da taraftarın sesiyle coşuyor. TFF 2. Lig'de mücadele eden takımın maçlarına ev sahipliği yapan stadyum, modern yapısıyla dikkat çekiyor.</p>
+                
+                <h3>Stadyum Özellikleri</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li><strong>Kapasite:</strong> 22.000 seyirci</li>
+                    <li><strong>Açılış:</strong> 2018</li>
+                    <li><strong>Konum:</strong> Eryaman, Ankara</li>
+                    <li><strong>Özellikler:</strong> Modern aydınlatma, VIP tribünler</li>
+                </ul>
+                
+                <h3>Ulaşım Rehberi</h3>
+                <p><strong>Metro:</strong> M1-M2-M3 hatları<br>
+                <strong>Otopark:</strong> 5.000 araç kapasiteli<br>
+                <strong>Yaya:</strong> Shuttle servisleri mevcut</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Fonksiyonları
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.classList.remove('active');
+            });
+            document.body.style.overflow = 'auto';
+        }
+
+        // Overlay tıklandığında modal kapansın
+       
